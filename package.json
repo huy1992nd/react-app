@@ -1,0 +1,21 @@
+{
+  "name": "fullstack-turbo",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "start:api": "npm run start -w api",
+    "start:web": "npm run dev -w web"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@11.6.1"
+}
