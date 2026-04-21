@@ -1,11 +1,10 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
-import { Repository } from 'typeorm';
 import { Permission } from '../entities/permission.entity';
-import { Role } from '../entities/role.entity';
-import { User } from '../entities/user.entity';
+import { PermissionRepository } from './repositories/permission.repository';
+import { RoleRepository } from './repositories/role.repository';
+import { UserRepository } from './repositories/user.repository';
 
 @Injectable()
 export class SeedService implements OnModuleInit {
@@ -13,12 +12,9 @@ export class SeedService implements OnModuleInit {
 
   constructor(
     private readonly config: ConfigService,
-    @InjectRepository(User)
-    private readonly userRepo: Repository<User>,
-    @InjectRepository(Role)
-    private readonly roleRepo: Repository<Role>,
-    @InjectRepository(Permission)
-    private readonly permRepo: Repository<Permission>,
+    private readonly userRepo: UserRepository,
+    private readonly roleRepo: RoleRepository,
+    private readonly permRepo: PermissionRepository,
   ) {}
 
   async onModuleInit(): Promise<void> {

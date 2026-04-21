@@ -1,30 +1,20 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { User } from '../entities/user.entity';
+import { UserRepository } from './repositories/user.repository';
 
 @Injectable()
 export class UsersService {
-  constructor(
-    @InjectRepository(User)
-    private readonly userRepo: Repository<User>,
-  ) {}
+  constructor(private readonly users: UserRepository) {}
 
   count(): Promise<number> {
-    return this.userRepo.count();
+    return this.users.count();
   }
 
   findById(id: string): Promise<User | null> {
-    return this.userRepo.findOne({
-      where: { id },
-      relations: { roles: { permissions: true } },
-    });
+    return this.users.findById(id);
   }
 
   findByEmailWithRoles(email: string): Promise<User | null> {
-    return this.userRepo.findOne({
-      where: { email: email.toLowerCase().trim() },
-      relations: { roles: { permissions: true } },
-    });
+    return this.users.findByEmailWithRoles(email);
   }
 }

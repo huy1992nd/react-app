@@ -1,0 +1,240 @@
+/* Chủ đề chăm sóc sức khỏe — bổ sung cho App.css */
+
+/* Logo mark teal — dùng chung dashboard + chat */
+.dash-nav__logo-mark--health {
+  background: linear-gradient(145deg, #14b8a6 0%, #0d9488 45%, #0f766e 100%);
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.35);
+}
+
+.dashboard--health .dash-hero__glow {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 0%,
+    rgba(13, 148, 136, 0.18) 0%,
+    rgba(0, 113, 227, 0.06) 40%,
+    transparent 68%
+  );
+}
+
+.dashboard--health .dash-hero__title-muted {
+  background: linear-gradient(180deg, #0f766e 0%, #14b8a6 55%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dash-brand-tagline {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #0d9488;
+}
+
+.dash-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-top: 20px;
+}
+
+.dash-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--apple-text-secondary);
+  background: rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(13, 148, 136, 0.15);
+}
+
+.dash-trust-badge svg {
+  flex-shrink: 0;
+  color: #0d9488;
+}
+
+/* Hướng dẫn nhanh */
+.dash-guide {
+  padding: 0 22px 56px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.dash-guide__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .dash-guide__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.dash-guide__card {
+  padding: 24px 22px;
+  border-radius: var(--apple-radius);
+  background: var(--apple-white);
+  border: 1px solid var(--apple-border);
+  box-shadow: var(--apple-shadow);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.dash-guide__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.dash-guide__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(145deg, #14b8a6, #0d9488);
+  margin-bottom: 14px;
+}
+
+.dash-guide__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--apple-text);
+}
+
+.dash-guide__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--apple-text-secondary);
+}
+
+/* Tile visuals — chủ đề y tế */
+.dash-tile__visual--pulse {
+  margin-top: 20px;
+  min-height: 160px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(45, 212, 191, 0.35) 0%, transparent 50%),
+    linear-gradient(165deg, #134e4a 0%, #0f766e 40%, #115e59 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-tile__visual--pulse::before {
+  content: '';
+  position: absolute;
+  inset: 20% 25%;
+  border-radius: 50%;
+  border: 2px solid rgba(45, 212, 191, 0.45);
+  animation: dash-pulse-ring 2.5s ease-out infinite;
+}
+
+.dash-tile__visual--pulse::after {
+  content: '';
+  position: absolute;
+  inset: 32% 37%;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.25);
+  animation: dash-pulse-core 2.5s ease-in-out infinite;
+}
+
+@keyframes dash-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-pulse-core {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.dash-tile__visual--calendar {
+  flex: 1;
+  min-height: 160px;
+  margin: 16px -8px -24px;
+  background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 45%, #7dd3fc 100%);
+  border-radius: 20px 20px var(--apple-radius-lg) var(--apple-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-tile__visual--calendar svg {
+  opacity: 0.9;
+}
+
+.dash-tile--health-accent {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 45%, #e0f2f1 100%);
+  border: 1px solid rgba(13, 148, 136, 0.12);
+}
+
+.dash-tile__soon {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--apple-text-tertiary);
+  cursor: default;
+}
+
+.dash-footer__muted {
+  font-size: 12px;
+  color: var(--apple-text-tertiary);
+  line-height: 1.4;
+}
+
+.dash-footer__note {
+  font-size: 11px;
+  color: var(--apple-text-tertiary);
+}
+
+.dash-strip--health .dash-strip__inner {
+  background: linear-gradient(135deg, #0d9488 0%, #0e7490 48%, #0369a1 100%);
+}
+
+.dash-disclaimer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 22px 48px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--apple-text-tertiary);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-tile__visual--pulse::before,
+  .dash-tile__visual--pulse::after {
+    animation: none !important;
+  }
+
+  .dash-guide__card:hover {
+    transform: none;
+  }
+}

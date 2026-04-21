@@ -3,4 +3,6 @@ export interface JwtPayload {
   email: string;
   roles: string[];
   permissions: string[];
+  /** Chỉ access token mới có; dùng để không nhận refresh token làm Bearer */
+  typ: 'access';
 }

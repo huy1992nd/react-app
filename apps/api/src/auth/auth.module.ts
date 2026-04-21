@@ -18,16 +18,15 @@ import { JwtStrategy } from './strategies/jwt.strategy';
       useFactory: (config: ConfigService) => ({
         secret: config.get<string>('JWT_SECRET', 'dev-secret-change-in-prod'),
         signOptions: {
-          expiresIn: config.get<string>(
-            'JWT_EXPIRES_IN',
-            '7d',
-          ) as SignOptions['expiresIn'],
+          expiresIn: (config.get<string>('JWT_ACCESS_EXPIRES_IN') ??
+            config.get<string>('JWT_EXPIRES_IN') ??
+            '15m') as SignOptions['expiresIn'],
         },
       }),
     }),
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],
-  exports: [AuthService],
+  exports: [AuthService, JwtModule, PassportModule],
 })
 export class AuthModule {}

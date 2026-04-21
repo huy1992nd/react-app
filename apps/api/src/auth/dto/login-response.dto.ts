@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+/** User trả về kèm access + refresh token */
 export class AuthUserResponseDto {
   @ApiProperty({ format: 'uuid' })
   id: string;
@@ -17,13 +18,25 @@ export class AuthUserResponseDto {
   permissions: string[];
 }
 
+/** Cùng schema cho POST /auth/login và POST /auth/refresh */
 export class LoginResponseDto {
   @ApiProperty({
-    description: 'JWT dùng cho header Authorization: Bearer <token>',
+    description:
+      'JWT access — gửi header `Authorization: Bearer <access_token>` cho các route được bảo vệ',
     example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
   })
   access_token: string;
 
-  @ApiProperty({ type: AuthUserResponseDto })
+  @ApiProperty({
+    description:
+      'JWT refresh — chỉ gửi trong body `{ "refresh_token": "..." }` tới POST /auth/refresh; **không** dùng làm Bearer',
+    example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+  })
+  refresh_token: string;
+
+  @ApiProperty({
+    type: AuthUserResponseDto,
+    description: 'Thông tin user (roles/permissions lấy từ DB lúc cấp token)',
+  })
   user: AuthUserResponseDto;
 }
